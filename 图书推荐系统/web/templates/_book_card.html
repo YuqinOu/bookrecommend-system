@@ -1,0 +1,17 @@
+<a class="book book-tone-{{ paper.paper_id % 6 }}" href="{{ url_for('paper_detail', paper_id=paper.paper_id) }}" aria-label="查看《{{ paper.title }}》的图书档案">
+  <span class="book-pages"></span>
+  <span class="book-spine"><span class="spine-mark">NO.{{ '%02d'|format(paper.rank) }}</span></span>
+  <span class="book-cover">
+    <span class="cover-top">
+      <span class="cover-series">DOUBAN · BOOKS 2020</span>
+      {% if paper.score is defined %}<span class="cover-score">{{ '%.1f'|format(paper.score) }}</span>{% endif %}
+    </span>
+    <span class="cover-title">{{ paper.title }}</span>
+    <span class="cover-rule"></span>
+    <span class="cover-author">{{ paper.author or '作者不详' }}</span>
+    <span class="cover-foot">
+      <span class="cover-tag">{% if paper.tags %}{{ paper.tags[0].tag_name }}{% else %}图书档案{% endif %}</span>
+      <span class="cover-open">翻开 →</span>
+    </span>
+  </span>
+</a>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}系统概览{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>系统概览</h1>
+  <div class="stat-grid wide">
+    <div class="stat"><strong>{{ stats.users }}</strong><span>用户总数</span></div>
+    <div class="stat"><strong>{{ stats.papers }}</strong><span>图书总数</span></div>
+    <div class="stat"><strong>{{ stats.tags }}</strong><span>标签总数</span></div>
+    <div class="stat"><strong>{{ stats.train }}</strong><span>训练交互</span></div>
+    <div class="stat"><strong>{{ stats.test }}</strong><span>测试交互</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>高频兴趣标签</h2>
+  <div class="tag-row">
+    {% for tag in tag_cloud %}<span class="tag">{{ tag.tag_name }} · {{ tag.paper_count }}</span>{% endfor %}
+  </div>
+  <p class="muted">页面数据来自 SQLite 数据库 data/processed/litrec.db。</p>
+</section>
+
+<section class="panel">
+  <div class="section-head"><h2>图书元数据完整度</h2><span class="muted small">来自 Doulists 书单明细文件</span></div>
+  <div class="stat-grid wide">
+    <div class="stat"><strong>{{ book_meta.authors }}</strong><span>不同作者</span></div>
+    <div class="stat"><strong>{{ book_meta.publishers }}</strong><span>不同出版社</span></div>
+    <div class="stat"><strong>{{ book_meta.year_min }}—{{ book_meta.year_max }}</strong><span>出版年份跨度</span></div>
+    <div class="stat"><strong>{{ '%.1f'|format(100.0 * book_meta.with_author / book_meta.total) }}%</strong><span>作者字段覆盖率</span></div>
+    <div class="stat"><strong>{{ '%.1f'|format(100.0 * book_meta.with_pub_date / book_meta.total) }}%</strong><span>出版日期覆盖率</span></div>
+  </div>
+  <div class="meta-columns">
+    <div>
+      <h3>高频作者</h3>
+      <div class="rank-list">
+        {% for row in top_authors %}<div class="rank-item"><span>{{ row.author }}</span><strong>{{ row.n }}</strong></div>{% endfor %}
+      </div>
+    </div>
+    <div>
+      <h3>高频出版社</h3>
+      <div class="rank-list">
+        {% for row in top_publishers %}<div class="rank-item"><span>{{ row.publisher }}</span><strong>{{ row.n }}</strong></div>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <p class="muted small">作者、出版社与出版日期为数据集中已有的原始字段，经数据清洗后回填至 papers 表，供详情页展示、作者检索与系统统计使用。</p>
+</section>
+{% endblock %}

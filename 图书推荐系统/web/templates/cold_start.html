@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}冷启动推荐{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>新用户冷启动推荐</h1>
+  <p class="lead">选择你感兴趣的兴趣标签，系统会构建临时标签画像并推荐相关图书。</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post" class="tag-form">
+    <div class="tag-picker">
+      {% for tag in popular_tags %}
+        <label class="tag-option">
+          <input type="checkbox" name="tags" value="{{ tag.tag_id }}"
+                 {% if tag.tag_id in selected %}checked{% endif %}>
+          <span>{{ tag.tag_name }}</span>
+          <small>{{ tag.paper_count }}</small>
+        </label>
+      {% endfor %}
+    </div>
+    <button type="submit">生成推荐</button>
+  </form>
+</section>
+
+{% if papers %}
+<section class="panel">
+  <h2>基于所选标签的推荐结果</h2>
+  <div class="book-grid">
+    {% for paper in papers %}{% include "_paper_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
